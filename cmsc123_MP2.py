@@ -1,3 +1,4 @@
+# --- 1 HEAP ----
 # INITIALIZE: Creates empty heap
 def initialize_heap(): 
   heap = [] # create empty list to store heap elements

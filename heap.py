@@ -1,91 +1,112 @@
-# --- 1 HEAP ----
+# --- 1 HEAP Using Array ADT ----
+
 # INITIALIZE: Creates empty heap
-def initialize_heap(): 
-  heap = [] # create empty list to store heap elements
-  size = 0 # set initial number of elements to zero
+def initialize_heap():
+  heap = Array(10) # create array
+  size = 0  # set number of elements to zero
   return heap, size
 
-# DISPLAY: Displays elements of heap
-def display(heap): 
-  if len(heap) == 0:
+# DISPLAY: Displays all elements currently in the heap
+def display (heap, size): 
+  if size == 0: 
     print("Heap is empty.")
-  else:
-    for element in heap: # visit each element in heap
-      print(element) # display current element
 
-# INSERT: Adds element while maintaining heap property
-def insert(heap, value):
-  heap.append(value) # add new value at end of heap
+  else: 
+    for i = 0 to size -1:
+      print(heap[i])
 
-  # restore min heap property after insertion
-  heapify_up(heap, len(heap) - 1)
+# INSERT: Adds an element while maintaining the Min Heap property
+def insert(heap, size, value): 
+  if size == heap.capacity:
+    # double array capacity
+    heap.expand(heap.capacity * 2)
 
-# REMOVE ROOT: Removes and returns the root element while maintaining the heap property
-def remove_root(heap):
-  if len(heap) == 0:
-    print("Heap is empty.")
-    return None
+  # insert new value at next available position
+  heap[size] = value
+  size = size + 1
 
-  root = heap[0] # save the root (smallest element)
-  last_element = heap.pop() # remove and get last element
+  # restore Min Heap property  
+  heapify_up(heap, size - 1)
 
-  if len(heap) > 0: # check if elements are still remaining
-    heap[0] = last_element # move last element to root
-    heapify_down(heap, 0) # restore Min Heap property
+  return size
 
-  return root # return original root
+  # --- REMOVE ROOT: Removes and returns the smallest element
+  def remove_root(heap, size): 
+    if size == 0: 
+      print("Heap is empty.")
+      return None, size
 
-# HEAPIFY UP: Restores the heap property by moving an element toward the root (after insert)
+    # save root element
+    root = heap[0]
+
+    # get last element
+    last_element - heap[size - 1]
+
+    # remove last element
+    heap[size - 1] = None
+    size = size - 1
+
+    if size > 0: 
+      # move last element to the root
+      heap[0] = last_element
+
+      # restore Min Heap property
+      heapify_down(heap, size, 0)
+
+    return root, size
+
+# --- HEAPIFY UP: Moves an element toward the root to restore the Min Heap property ---
 def heapify_up(heap, index): 
-  while index > 0: # continue while element is not at the root
-    parent = (index - 1) // 2 # find index of its parent
+  
+  while index > 0: 
+    # find parent of current element
+    parent = (index - 1) // 2
+    
+    # check if current element is smaller than its parent
+    if heap[index] < heap[parent]: 
+      # swap current element with its parent
+      swap(head[index], heap[parent])
 
-    if heap[index] < heap[parent]: # check if current element is smaller than its parent
-      heap[index], heap[parent] = heap[parent], heap[index] # swap their position because child is smaller
-
-      index = parent # move to parent's position and check again
+      # move to the parent's position
+      index = parent
 
     else: 
-      break # stops if Min heap property is followed
+      break
 
-# HEAPIFY DOWN: Restores the heap property by moving an element toward the leaves (after remove root)
+# --- HEAPIFY DOWN: Moves an element toward the leaves to restore Min Heap property ---
+def heapify_down(heap, size, index):
+  while true: 
+    # find indices of children
+    left = (2 * index) + 1
+    right = (2 * index) + 2
 
-def heapify_down(heap, index): 
-  size = len(heap): # get total number of elements\
-
-  while True: 
-    left = (2 * index) + 1 # find left child's index
-    right = (2 * index) + 2 # find right child's index
-
-    smallest = index # assume current element is the smallest
+    # assume current element is the smallest
+    smallest = index
 
     # check if left child exists and is smaller
-    if left < size and heap[left] < heap [smallest]: 
-      smallest = left # left child is now the smallest
+    if left < size and heap[left] < heap[smallest]: 
+      smallest = left
 
     # check if right child exists and is smaller
     if right < size and heap[right] < heap[smallest]: 
-      smallest = right # right child is now the smallest
+      smallest = right
 
-    # check if smallest element is one of the children
+    # check if a child is smaller than the current element
     if smallest != index: 
       # swap current element with smallest child
-      heap[index], heap[smallest] = heap[smallest], heap[index]
+      swap(heap[index], heap[smallest])
 
-      index = smallest # move down to the child's position and check again
+      # move down to the child's position
+      index = smallest
 
-    else:
-      break # stop if current element is already in the correct position
+    else: 
+      break
 
-# PEEK: Returns root element without removing it
-def peek(heap): 
-  if len(heap) == 0:
-    print("Heap is empty.")
+# --- PEEK: Returns root without removing it ---
+def peek(heap, size): 
+  if size == 0: 
+    print("Heap is empty")
     return None
+
   return heap[0]
-    
-
-
-    
-
 

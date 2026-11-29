@@ -35,7 +35,7 @@ def remove_root(heap):
 
   return root # return original root
 
-# HEAPIFY UP: Restores the heap property by moving an element toward the root
+# HEAPIFY UP: Restores the heap property by moving an element toward the root (after insert)
 def heapify_up(heap, index): 
   while index > 0: # continue while element is not at the root
     parent = (index - 1) // 2 # find index of its parent
@@ -48,7 +48,7 @@ def heapify_up(heap, index):
     else: 
       break # stops if Min heap property is followed
 
-# HEAPIFY DOWN: Restores the heap property by moving an element toward the leaves
+# HEAPIFY DOWN: Restores the heap property by moving an element toward the leaves (after remove root)
 
 def heapify_down(heap, index): 
   size = len(heap): # get total number of elements\

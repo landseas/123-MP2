@@ -60,3 +60,118 @@ def rebalance(node):
 
     # left-left case, or after fixing left-right
     return rotate_right(node)
+
+# right heavy: right subtree is too tall
+if balance < -1: 
+  # right-left case
+  if get_balance_factor(node.get_next()) > 0: 
+    right_child = rotate_right(node.get_next())
+    node.set_next(right_child)
+
+  # right-right case, or after fixing right-left
+  return rotate_left(node)
+return node # already balanced
+
+def insert(root, value): 
+  if root = None:
+    return DLLNode(value) # create new node
+
+  if value < root.get_item(): 
+    # insert into left subtree
+    left_child = insert(root.get_prev(), value)
+    root.set_prev(left_child)
+
+  elif value > root.get_item(): 
+    # insert into right subtree
+    right_child = insert(root.get_next(), value)
+    root.set_next(right_child)
+
+  else:
+    return root # ignore duplicate values
+
+  # rebalance tree after insertion
+  return rebalance(root)
+
+def find_min(node): 
+  # the smallest value is the leftmost node
+  while node.get_prev() != None: 
+    node = node.get_prev()
+
+  return node
+
+def delete(root, value): 
+  if root == None: 
+    return None
+
+  if value < root.get_item(): 
+    # search in left subtree
+    left_child = delete(root.get_prev(), value)
+    root.set_prev(left_child)
+
+  elif value > root.get_item(): 
+    # search in right subtree
+    right_child = delete(root.get_next(), value)
+    root.set_next(right_child)
+
+  else: 
+    # case 1: no left child
+    if root.get_prev() == None: 
+      return root.get_next()
+
+    # case 2: no right child
+    if root.get_next() == None: 
+      return root.get_prev()
+
+    # case 3: node has two children
+
+    # find smallest node in the right subtree
+    successor = find_min(root.get_next())
+
+    # copy the successor's value into current node
+    root.set_item(successor.get_item())
+
+    # delete successor from right subtree
+    right_child = delete(root.get_next(), successor.get_item())
+    root.set_next(right_child)
+
+  # rebalance after deletion
+  return rebalance(root)
+
+def search(root, value): 
+  if root == None:
+    return None
+
+  if value == root.get_item(): 
+    return root.get_item() # return found value
+
+  elif value < root.get_item(): 
+    return search(root.get_prev(), value)
+
+  else: 
+    return search(root.get_next(), value)
+
+def preorder(root): 
+  if root == None: 
+    return
+
+  print(root.get_item()) # visit root
+  preorder(root.get_prev()) # visit left subtree
+  preorder(root.get_next()) # visit right subtree
+
+def inorder(root): 
+  if root == None: 
+    return
+
+  inorder(root.get_prev())  # visit left subtree
+  print(root.get_item()) # visit root
+  inorder(root.get_next()) # visit right subtree
+
+def postorder(root): 
+  if root == None: 
+    return
+
+  postorder(root.get_prev()) # visit left subtree
+  postorder(root.get_next()) # visit right subtree
+  print(root.get_item()) # visit last root
+    
+

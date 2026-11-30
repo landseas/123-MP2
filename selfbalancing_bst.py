@@ -37,7 +37,7 @@ def rotate_right(root):
 
 def rotate_left(root): 
   right_child = root.get_next()
-  middle_subtree = right.child_get_prev()
+  middle_subtree = right_child.get_prev()
 
   right_child.set_prev(root)
   root.set_next(middle_subtree)

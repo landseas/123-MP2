@@ -119,6 +119,7 @@ class SortedPQ:
         if root == None:
             return
 
+        
         char, freq = root.get_item()
 
         # Checks if current node is a leaf

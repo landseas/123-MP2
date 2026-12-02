@@ -40,7 +40,7 @@ def insert(heap, size, value):
     root = heap[0]
 
     # get last element
-    last_element - heap[size - 1]
+    last_element = heap[size - 1]
 
     # remove last element
     heap[size - 1] = None

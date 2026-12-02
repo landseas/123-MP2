@@ -32,12 +32,12 @@ def insert(heap, size, value):
 
   # --- REMOVE ROOT: Removes and returns the smallest element
   def remove_root(heap, size): 
-    if size == 0: 
-      print("Heap is empty.")
-      return None, size
+  if size == 0: 
+    print("Heap is empty.")
+    return None, size
 
-    # save root element
-    root = heap[0]
+  # save root element
+  root = heap[0]
 
     # get last element
     last_element = heap[size - 1]
@@ -56,7 +56,7 @@ def insert(heap, size, value):
     return root, size
 
 # --- HEAPIFY UP: Moves an element toward the root to restore the Min Heap property ---
-def heapify_up(heap, index): 
+def heapify_up(heap, index):
   
   while index > 0: 
     # find parent of current element

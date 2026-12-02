@@ -1,184 +1,224 @@
+
 # SELF-BALANCING BINARY TREE: Implemented using DLLNode
 
-# --- INITIALIZE: 
+# --- INITIALIZE ---
 
 # Creates an empty tree
-def initialize_tree(): 
-  root = None
-  return root
+def initialize_tree():
+  root = None # set root to None because the tree has no nodes yet
+  return root # return the empty tree
 
-# Finds the height o a node's substree
-def get_height(node): 
+
+# GET HEIGHT:
+# Finds the height of a node's subtree
+def get_height(node):
   if node == None:
-    return 0
+    return 0 # an empty subtree has a height of 0
 
-  # get the height of left and right subtrees
+  # get the height of the left and right subtrees
   left_height = get_height(node.get_prev())
   right_height = get_height(node.get_next())
 
-  # return 1 plus the taller subtree
+  # add 1 for the current node and return the taller subtree
   return 1 + max(left_height, right_height)
 
-# Checks whether the left and right subtrees are balanced
-def get_balance_factor(node): 
-  if node == None:
-    return 0
 
-  # calculate the heigh of both subtrees
+# GET BALANCE FACTOR:
+# Checks whether the left and right subtrees are balanced
+def get_balance_factor(node):
+  if node == None:
+    return 0 # an empty node has a balance factor of 0
+
+  # calculate the height of both subtrees
   left_height = get_height(node.get_prev())
   right_height = get_height(node.get_next())
 
-  # balance factor = left height - right height
+  # subtract right height from left height to get the balance factor
+  # positive = left subtree is taller
+  # negative = right subtree is taller
   return left_height - right_height
 
+
 # ROTATE RIGHT: Moves the left child up to become the new root
-def rotate_right(root): 
-  left_child = root.get_prev # gets left child
-  middle_subtree - left_child.get_next() # save right subtree of the left child
+def rotate_right(root):
+  left_child = root.get_prev() # save the left child of the current root
+  middle_subtree = left_child.get_next() # save the right subtree of the left child
 
-  left_child.set_next(root) # make the old root the right child of left child
-  root.set_prev(middle_subtree) # attach saved middle subtree to the old root's left
+  left_child.set_next(root) # make the old root the right child of the left child
+  root.set_prev(middle_subtree) # attach the saved middle subtree to the old root's left
 
-  return left_child # return new root after rotation
+  return left_child # return the new root after rotation
 
-# ROTATE LEFT: Moves right child up to become the new root
-def rotate_left(root): 
-  right_child = root.get_next() # save right child of current root
-  middle_subtree = right_child.get_prev() # save left subtree of right child
 
-  right_child.set_prev(root) # make old root the left child of the right child
-  root.set_next(middle_subtree) # attach saved middle subtree to the old root's right
+# ROTATE LEFT: Moves the right child up to become the new root
+def rotate_left(root):
+  right_child = root.get_next() # save the right child of the current root
+  middle_subtree = right_child.get_prev() # save the left subtree of the right child
 
-  return right_child # return new root after rotation
+  right_child.set_prev(root) # make the old root the left child of the right child
+  root.set_next(middle_subtree) # attach the saved middle subtree to the old root's right
+
+  return right_child # return the new root after rotation
+
 
 # --- REBALANCE ---
-# Restores AVL balance property if the tree becomes unbalanced
-def rebalance(node): 
-  if node == None: 
-    return None
+
+# Restores the AVL balance property if the tree becomes unbalanced
+def rebalance(node):
+  if node == None:
+    return None # no need to balance an empty node
+
   balance = get_balance_factor(node) # calculate the balance factor of the current node
 
-  # left heavy: left subtree is too tall
-  if balance > 1
-    # left-right case
-    if get_balance_factor(node.get_prev()) < 0:  
+  # LEFT HEAVY: left subtree is too tall
+  if balance > 1:
+
+    # LEFT-RIGHT CASE: check if the left child is right-heavy
+    if get_balance_factor(node.get_prev()) < 0:
       left_child = rotate_left(node.get_prev()) # first rotate the left child to the left
-      node.set_prev(left_child) # update left child of the node
+      node.set_prev(left_child) # update the left child of the current node
 
-    # left-left case, or after fixing left-right. perfroms right rotation to fix imbalance
-    return rotate_right(node)
+    # LEFT-LEFT CASE, or after fixing LEFT-RIGHT
+    return rotate_right(node) # rotate right to fix the imbalance
 
-# right heavy: right subtree is too tall
-if balance < -1: 
-  # right-left case
-  if get_balance_factor(node.get_next()) > 0: 
-    right_child = rotate_right(node.get_next())
-    node.set_next(right_child)
+  # RIGHT HEAVY: right subtree is too tall
+  if balance < -1:
 
-  # right-right case, or after fixing right-left
-  return rotate_left(node)
-return node # already balanced
+    # RIGHT-LEFT CASE: check if the right child is left-heavy
+    if get_balance_factor(node.get_next()) > 0:
+      right_child = rotate_right(node.get_next()) # first rotate the right child to the right
+      node.set_next(right_child) # update the right child of the current node
 
-def insert(root, value): 
-  if root = None:
-    return DLLNode(value) # create new node
+    # RIGHT-RIGHT CASE, or after fixing RIGHT-LEFT
+    return rotate_left(node) # rotate left to fix the imbalance
 
-  if value < root.get_item(): 
-    # insert into left subtree
+  return node # return the current node if it is already balanced
+
+
+# INSERT:
+# Adds a new value while maintaining the BST and AVL properties
+def insert(root, value):
+  if root == None:
+    return DLLNode(value) # create a new node when an empty position is found
+
+  if value < root.get_item():
+    # if the value is smaller, insert it into the left subtree
     left_child = insert(root.get_prev(), value)
-    root.set_prev(left_child)
+    root.set_prev(left_child) # connect the inserted node to the left side
 
-  elif value > root.get_item(): 
-    # insert into right subtree
+  elif value > root.get_item():
+    # if the value is larger, insert it into the right subtree
     right_child = insert(root.get_next(), value)
-    root.set_next(right_child)
+    root.set_next(right_child) # connect the inserted node to the right side
 
   else:
-    return root # ignore duplicate values
+    return root # ignore duplicate values because they are not inserted again
 
-  # rebalance tree after insertion
+  # check and restore the tree's balance after insertion
   return rebalance(root)
 
-def find_min(node): 
-  # the smallest value is the leftmost node
-  while node.get_prev() != None: 
-    node = node.get_prev()
 
-  return node
+# FIND MIN:
+# Finds the smallest value in a subtree
+def find_min(node):
+  # keep moving to the left while a left child exists
+  while node.get_prev() != None:
+    node = node.get_prev() # move to the left child
 
-def delete(root, value): 
-  if root == None: 
-    return None
+  return node # return the leftmost node, which contains the smallest value
 
-  if value < root.get_item(): 
-    # search in left subtree
+
+# DELETE:
+# Removes a value while maintaining the BST and AVL properties
+def delete(root, value):
+  if root == None:
+    return None # value was not found because the position is empty
+
+  if value < root.get_item():
+    # if the value is smaller, search in the left subtree
     left_child = delete(root.get_prev(), value)
-    root.set_prev(left_child)
+    root.set_prev(left_child) # update the left subtree after deletion
 
-  elif value > root.get_item(): 
-    # search in right subtree
+  elif value > root.get_item():
+    # if the value is larger, search in the right subtree
     right_child = delete(root.get_next(), value)
-    root.set_next(right_child)
+    root.set_next(right_child) # update the right subtree after deletion
 
-  else: 
-    # case 1: no left child
-    if root.get_prev() == None: 
-      return root.get_next()
+  else:
+    # the node containing the value to be deleted has been found
 
-    # case 2: no right child
-    if root.get_next() == None: 
-      return root.get_prev()
+    # CASE 1: node has no left child
+    if root.get_prev() == None:
+      return root.get_next() # replace the node with its right child
 
-    # case 3: node has two children
+    # CASE 2: node has no right child
+    if root.get_next() == None:
+      return root.get_prev() # replace the node with its left child
 
-    # find smallest node in the right subtree
+    # CASE 3: node has two children
+
+    # find the smallest node in the right subtree
     successor = find_min(root.get_next())
 
-    # copy the successor's value into current node
+    # copy the successor's value into the current node
     root.set_item(successor.get_item())
 
-    # delete successor from right subtree
+    # delete the original successor from the right subtree
     right_child = delete(root.get_next(), successor.get_item())
-    root.set_next(right_child)
+    root.set_next(right_child) # update the right subtree after deleting the successor
 
-  # rebalance after deletion
+  # restore the tree's balance after deletion
   return rebalance(root)
 
-def search(root, value): 
+
+# SEARCH:
+# Looks for a specific value in the tree
+def search(root, value):
   if root == None:
-    return None
+    return None # value was not found because the position is empty
 
-  if value == root.get_item(): 
-    return root.get_item() # return found value
+  if value == root.get_item():
+    return root.get_item() # return the value if it matches the current node
 
-  elif value < root.get_item(): 
+  elif value < root.get_item():
+    # if the value is smaller, continue searching in the left subtree
     return search(root.get_prev(), value)
 
-  else: 
+  else:
+    # if the value is larger, continue searching in the right subtree
     return search(root.get_next(), value)
 
-def preorder(root): 
-  if root == None: 
-    return
 
-  print(root.get_item()) # visit root
-  preorder(root.get_prev()) # visit left subtree
-  preorder(root.get_next()) # visit right subtree
+# PREORDER TRAVERSAL:
+# Visits the Root first, then the Left subtree, then the Right subtree
+def preorder(root):
+  if root == None:
+    return # stop if the current node is empty
 
-def inorder(root): 
-  if root == None: 
-    return
+  print(root.get_item()) # visit and display the current root
+  preorder(root.get_prev()) # recursively visit the left subtree
+  preorder(root.get_next()) # recursively visit the right subtree
 
-  inorder(root.get_prev())  # visit left subtree
-  print(root.get_item()) # visit root
-  inorder(root.get_next()) # visit right subtree
 
-def postorder(root): 
-  if root == None: 
-    return
+# INORDER TRAVERSAL:
+# Visits the Left subtree, then the Root, then the Right subtree
+def inorder(root):
+  if root == None:
+    return # stop if the current node is empty
 
-  postorder(root.get_prev()) # visit left subtree
-  postorder(root.get_next()) # visit right subtree
-  print(root.get_item()) # visit last root
-    
+  inorder(root.get_prev()) # recursively visit the left subtree
+  print(root.get_item()) # visit and display the current root
+  inorder(root.get_next()) # recursively visit the right subtree
+
+
+# POSTORDER TRAVERSAL:
+# Visits the Left subtree, then the Right subtree, then the Root
+def postorder(root):
+  if root == None:
+    return # stop if the current node is empty
+
+  postorder(root.get_prev()) # recursively visit the left subtree
+  postorder(root.get_next()) # recursively visit the right subtree
+  print(root.get_item()) # visit and display the current root last
+
 

@@ -1,10 +1,13 @@
-# SELF-BALANCING BINARY TREE implemented using DLLNode
+# SELF-BALANCING BINARY TREE: Implemented using DLLNode
 
 # --- INITIALIZE: 
+
+# Creates an empty tree
 def initialize_tree(): 
   root = None
   return root
 
+# Finds the height o a node's substree
 def get_height(node): 
   if node == None:
     return 0
@@ -16,49 +19,53 @@ def get_height(node):
   # return 1 plus the taller subtree
   return 1 + max(left_height, right_height)
 
+# Checks whether the left and right subtrees are balanced
 def get_balance_factor(node): 
   if node == None:
     return 0
 
-  # balance factor = left height - right height
+  # calculate the heigh of both subtrees
   left_height = get_height(node.get_prev())
   right_height = get_height(node.get_next())
 
+  # balance factor = left height - right height
   return left_height - right_height
 
+# ROTATE RIGHT: Moves the left child up to become the new root
 def rotate_right(root): 
   left_child = root.get_prev # gets left child
-  middle_subtree - left_child.get_next()
+  middle_subtree - left_child.get_next() # save right subtree of the left child
 
-  left_child.set_next(root) # make the old root the right child
-  root.set_prev(middle_subtree) # attach saved subtree to the old root's left
+  left_child.set_next(root) # make the old root the right child of left child
+  root.set_prev(middle_subtree) # attach saved middle subtree to the old root's left
 
-  return left_child # return new root
+  return left_child # return new root after rotation
 
+# ROTATE LEFT: Moves right child up to become the new root
 def rotate_left(root): 
-  right_child = root.get_next()
-  middle_subtree = right_child.get_prev()
+  right_child = root.get_next() # save right child of current root
+  middle_subtree = right_child.get_prev() # save left subtree of right child
 
-  right_child.set_prev(root)
-  root.set_next(middle_subtree)
+  right_child.set_prev(root) # make old root the left child of the right child
+  root.set_next(middle_subtree) # attach saved middle subtree to the old root's right
 
-  return right_child
+  return right_child # return new root after rotation
 
 # --- REBALANCE ---
+# Restores AVL balance property if the tree becomes unbalanced
 def rebalance(node): 
   if node == None: 
     return None
-
-  balance = get_balance_factor(node)
+  balance = get_balance_factor(node) # calculate the balance factor of the current node
 
   # left heavy: left subtree is too tall
   if balance > 1
     # left-right case
-    if get_balance_factor(node.get_prev()) < 0: 
-      left_child = rotate_left(node.get_prev())
-      node.set_prev(left_child)
+    if get_balance_factor(node.get_prev()) < 0:  
+      left_child = rotate_left(node.get_prev()) # first rotate the left child to the left
+      node.set_prev(left_child) # update left child of the node
 
-    # left-left case, or after fixing left-right
+    # left-left case, or after fixing left-right. perfroms right rotation to fix imbalance
     return rotate_right(node)
 
 # right heavy: right subtree is too tall
